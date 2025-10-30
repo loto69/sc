@@ -1,0 +1,35 @@
+import numpy as np
+
+class DiscretePerceptron:
+    def __init__(self, input_size):
+        self.weights = np.zeros(input_size)
+        self.bias = 0
+
+    def predict(self, inputs):
+        activation = np.dot(self.weights, inputs) + self.bias
+        return 1 if activation > 0 else 0
+
+    def train(self, inputs, targets, learning_rate=0.1, epochs=100):
+        for _ in range(epochs):
+            for x, y in zip(inputs, targets):
+                prediction = self.predict(x)
+                error = y - prediction
+                self.weights += learning_rate * error * x
+                self.bias += learning_rate * error
+
+def main():
+    class_0 = np.array([[2, 3], [3, 2], [1, 1]])
+    class_1 = np.array([[5, 7], [6, 8], [7, 6]])
+    inputs = np.vstack((class_0, class_1))
+    targets = np.array([0, 0, 0, 1, 1, 1])
+
+    perceptron = DiscretePerceptron(input_size=2)
+    perceptron.train(inputs, targets)
+
+    test_data = np.array([[4, 5], [2, 2], [6, 5]])
+    for data in test_data:
+        prediction = perceptron.predict(data)
+        print(f"Data {data} belongs to class {prediction}")
+
+if __name__ == "__main__":
+    main()
